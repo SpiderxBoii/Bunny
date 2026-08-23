@@ -1,0 +1,1580 @@
+/* =====================================================
+   GOOD MORNING BUNNY
+   COMPLETE RESPONSIVE CSS
+===================================================== */
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  color: #51444a;
+
+  background: #ffe9e2;
+
+  -webkit-font-smoothing: antialiased;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root {
+  --pink: #f58ca4;
+  --pink-dark: #dc718b;
+
+  --peach: #ffd3c2;
+
+  --cream: #fff9f1;
+
+  --brown: #51444a;
+
+  --muted: #8c7b82;
+
+  --green: #9fc5a1;
+
+  --sky: #cfeaf2;
+
+  --white: #ffffff;
+
+  --card: rgba(255, 255, 255, 0.65);
+
+  --border: rgba(255, 255, 255, 0.8);
+}
+
+/* =====================================================
+   WORLD
+===================================================== */
+
+.world {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: -10;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    180deg,
+    #bfe6ef 0%,
+    #d8edf0 32%,
+    #ffe5d7 68%,
+    #f6cdbf 100%
+  );
+}
+
+/* =====================================================
+   SUN
+===================================================== */
+
+.sun {
+  position: absolute;
+
+  width: clamp(90px, 15vw, 170px);
+
+  height: clamp(90px, 15vw, 170px);
+
+  border-radius: 50%;
+
+  left: 50%;
+
+  top: 15%;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    circle,
+    #fff6bb 0%,
+    #ffe4a1 45%,
+    rgba(255, 221, 150, 0) 72%
+  );
+
+  box-shadow: 0 0 100px rgba(255, 222, 154, 0.6);
+
+  animation: sunrise 2s ease-out;
+}
+
+@keyframes sunrise {
+  from {
+    transform: translateX(-50%) translateY(70px);
+
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(-50%) translateY(0);
+
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   CLOUDS
+===================================================== */
+
+.cloud {
+  position: absolute;
+
+  width: 130px;
+  height: 38px;
+
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  filter: blur(0.2px);
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.cloud::before {
+  width: 60px;
+  height: 60px;
+
+  left: 20px;
+  bottom: 5px;
+}
+
+.cloud::after {
+  width: 45px;
+  height: 45px;
+
+  right: 20px;
+  bottom: 4px;
+}
+
+.cloud-1 {
+  top: 17%;
+  left: -150px;
+
+  animation: cloudMove 35s linear infinite;
+}
+
+.cloud-2 {
+  top: 28%;
+  right: -160px;
+
+  transform: scale(0.7);
+
+  animation: cloudMoveReverse 42s linear infinite;
+}
+
+.cloud-3 {
+  top: 10%;
+  left: 35%;
+
+  transform: scale(0.45);
+
+  opacity: 0.5;
+
+  animation: cloudFloat 7s ease-in-out infinite;
+}
+
+@keyframes cloudMove {
+  from {
+    left: -180px;
+  }
+
+  to {
+    left: 110%;
+  }
+}
+
+@keyframes cloudMoveReverse {
+  from {
+    right: -180px;
+  }
+
+  to {
+    right: 110%;
+  }
+}
+
+@keyframes cloudFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.45);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(0.45);
+  }
+}
+
+/* =====================================================
+   BIRDS
+===================================================== */
+
+.birds {
+  position: absolute;
+
+  top: 20%;
+
+  left: 20%;
+
+  color: rgba(80, 80, 90, 0.4);
+
+  font-size: 25px;
+
+  letter-spacing: 25px;
+
+  transform: rotate(-8deg);
+
+  animation: birdFloat 5s ease-in-out infinite;
+}
+
+.birds span:nth-child(2) {
+  font-size: 16px;
+}
+
+.birds span:nth-child(3) {
+  font-size: 12px;
+}
+
+@keyframes birdFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(-8deg);
+  }
+}
+
+/* =====================================================
+   HILLS
+===================================================== */
+
+.hill {
+  position: absolute;
+
+  left: -10%;
+
+  width: 120%;
+
+  border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+  height: 35%;
+
+  bottom: 11%;
+
+  background: #b6d7b3;
+
+  transform: rotate(-2deg);
+}
+
+.hill-front {
+  height: 28%;
+
+  bottom: 0;
+
+  background: #8fbd94;
+
+  transform: rotate(2deg);
+}
+
+/* =====================================================
+   GRASS
+===================================================== */
+
+.grass {
+  position: absolute;
+
+  bottom: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 13%;
+
+  background: #82b886;
+
+  z-index: 1;
+}
+
+/* =====================================================
+   FLOWERS
+===================================================== */
+
+.flowers {
+  position: absolute;
+
+  bottom: 7%;
+
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: space-around;
+
+  z-index: 3;
+
+  font-size: clamp(18px, 3vw, 30px);
+
+  animation: flowersSway 4s ease-in-out infinite;
+}
+
+@keyframes flowersSway {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.top-bar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  padding: 20px 25px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  z-index: 100;
+}
+
+.logo {
+  font-family: "Fredoka", sans-serif;
+
+  font-size: 15px;
+
+  color: rgba(81, 68, 74, 0.7);
+
+  cursor: pointer;
+}
+
+.logo span {
+  color: var(--pink);
+
+  font-size: 20px;
+}
+
+.sound-btn {
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.45);
+
+  backdrop-filter: blur(10px);
+
+  color: var(--brown);
+
+  cursor: pointer;
+
+  font-size: 17px;
+
+  transition: transform 0.25s ease;
+}
+
+.sound-btn:hover {
+  transform: scale(1.08);
+}
+
+/* =====================================================
+   HEART LAYER
+===================================================== */
+
+.heart-layer {
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 200;
+}
+
+.floating-heart {
+  position: absolute;
+
+  bottom: -30px;
+
+  font-size: 20px;
+
+  animation: heartFloat 3s ease-out forwards;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) scale(0.5);
+
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-100vh) rotate(20deg) scale(1.2);
+
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+main {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+}
+
+/* =====================================================
+   SCREENS
+===================================================== */
+
+.screen {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 90px 20px 40px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform: translateY(25px) scale(0.98);
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.screen.active {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform: translateY(0) scale(1);
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.content {
+  width: min(850px, 100%);
+
+  max-height: calc(100vh - 120px);
+
+  overflow-y: auto;
+
+  scrollbar-width: none;
+
+  text-align: center;
+}
+
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+/* =====================================================
+   TYPOGRAPHY
+===================================================== */
+
+h1,
+h2 {
+  font-family: "Fredoka", sans-serif;
+
+  color: var(--brown);
+
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(44px, 7vw, 80px);
+
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(34px, 5vw, 58px);
+
+  line-height: 1.1;
+
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 16px;
+
+  line-height: 1.7;
+
+  color: var(--muted);
+}
+
+.little-text {
+  color: var(--pink-dark);
+
+  font-size: 13px;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 20px;
+}
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.main-btn {
+  margin-top: 30px;
+
+  padding: 15px 26px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background: var(--pink);
+
+  color: white;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-weight: 600;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 30px rgba(220, 113, 139, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 15px 35px rgba(220, 113, 139, 0.3);
+}
+
+.main-btn:active {
+  transform: scale(0.95);
+}
+
+/* =====================================================
+   BUNNY
+===================================================== */
+
+.bunny-area {
+  position: relative;
+
+  width: 240px;
+
+  height: 230px;
+
+  margin: 0 auto 15px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: flex-end;
+}
+
+/* Bunny body */
+
+.bunny {
+  position: relative;
+
+  width: 145px;
+
+  height: 180px;
+
+  animation: bunnyFloat 3s ease-in-out infinite;
+}
+
+@keyframes bunnyFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* =====================================================
+   EARS
+===================================================== */
+
+.ear {
+  position: absolute;
+
+  top: 0;
+
+  width: 43px;
+
+  height: 100px;
+
+  border-radius: 50% 50% 45% 45%;
+
+  background: #fffaf7;
+
+  border: 2px solid rgba(110, 90, 90, 0.1);
+
+  z-index: 1;
+
+  transform-origin: bottom center;
+}
+
+.ear::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 9px;
+
+  border-radius: inherit;
+
+  background: #ffc5d0;
+}
+
+.ear-left {
+  left: 25px;
+
+  transform: rotate(-10deg);
+}
+
+.ear-right {
+  right: 25px;
+
+  transform: rotate(10deg);
+}
+
+/* =====================================================
+   HEAD
+===================================================== */
+
+.head {
+  position: absolute;
+
+  top: 50px;
+
+  left: 50%;
+
+  width: 130px;
+
+  height: 105px;
+
+  transform: translateX(-50%);
+
+  border-radius: 48% 48% 45% 45%;
+
+  background: #fffaf7;
+
+  border: 2px solid rgba(110, 90, 90, 0.1);
+
+  z-index: 3;
+}
+
+/* =====================================================
+   EYES
+===================================================== */
+
+.eye {
+  position: absolute;
+
+  top: 42px;
+
+  width: 10px;
+
+  height: 13px;
+
+  border-radius: 50%;
+
+  background: #40373a;
+
+  transition: all 0.25s ease;
+}
+
+.eye-left {
+  left: 38px;
+}
+
+.eye-right {
+  right: 38px;
+}
+
+/* =====================================================
+   HAPPY EYES
+===================================================== */
+
+.happy-eye {
+  height: 7px;
+
+  border-radius: 50% 50% 0 0;
+
+  background: transparent;
+
+  border-top: 3px solid #40373a;
+}
+
+/* =====================================================
+   NOSE
+===================================================== */
+
+.nose {
+  position: absolute;
+
+  left: 50%;
+
+  top: 58px;
+
+  width: 10px;
+
+  height: 8px;
+
+  transform: translateX(-50%);
+
+  background: #ec8ca0;
+
+  border-radius: 50% 50% 60% 60%;
+}
+
+/* =====================================================
+   MOUTH
+===================================================== */
+
+.mouth {
+  position: absolute;
+
+  left: 50%;
+
+  top: 65px;
+
+  width: 16px;
+
+  height: 10px;
+
+  transform: translateX(-50%);
+
+  border-bottom: 2px solid #5d4b50;
+
+  border-radius: 0 0 50% 50%;
+}
+
+.smile {
+  height: 15px;
+
+  border-bottom: 3px solid #5d4b50;
+}
+
+/* =====================================================
+   CHEEKS
+===================================================== */
+
+.cheek {
+  position: absolute;
+
+  top: 62px;
+
+  width: 20px;
+
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: rgba(244, 143, 162, 0.3);
+}
+
+.cheek-left {
+  left: 13px;
+}
+
+.cheek-right {
+  right: 13px;
+}
+
+/* =====================================================
+   BODY
+===================================================== */
+
+.body {
+  position: absolute;
+
+  bottom: 0;
+
+  left: 50%;
+
+  width: 100px;
+
+  height: 90px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50% 50% 40% 40%;
+
+  background: #fffaf7;
+
+  border: 2px solid rgba(110, 90, 90, 0.1);
+
+  z-index: 2;
+}
+
+/* =====================================================
+   PAWS
+===================================================== */
+
+.paw {
+  position: absolute;
+
+  bottom: 30px;
+
+  width: 38px;
+
+  height: 58px;
+
+  border-radius: 50%;
+
+  background: #fffaf7;
+
+  border: 2px solid rgba(110, 90, 90, 0.1);
+
+  z-index: 5;
+}
+
+.paw-left {
+  left: 22px;
+
+  transform: rotate(22deg);
+}
+
+.paw-right {
+  right: 22px;
+
+  transform: rotate(-22deg);
+}
+
+/* =====================================================
+   SLEEPING
+===================================================== */
+
+.sleeping .eye {
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #40373a;
+}
+
+.sleeping .mouth {
+  opacity: 0.4;
+}
+
+.zzz {
+  position: absolute;
+
+  top: 5px;
+
+  right: 18px;
+
+  font-family: "Fredoka", sans-serif;
+
+  color: #8b7ba5;
+
+  font-weight: 600;
+}
+
+.zzz span {
+  display: inline-block;
+
+  animation: zzzFloat 2s ease-in-out infinite;
+}
+
+.zzz span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.zzz span:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes zzzFloat {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(8px);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+}
+
+/* =====================================================
+   AWAKE / HAPPY
+===================================================== */
+
+.awake .ear-left {
+  animation: earWiggle 1s ease;
+}
+
+.awake .ear-right {
+  animation: earWiggle 1s 0.1s ease;
+}
+
+@keyframes earWiggle {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+
+  40% {
+    transform: rotate(-20deg);
+  }
+
+  70% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* =====================================================
+   SPEECH BUBBLE
+===================================================== */
+
+.speech-bubble {
+  position: relative;
+
+  display: inline-block;
+
+  margin: 0 auto 18px;
+
+  padding: 13px 22px;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  border-radius: 20px;
+
+  box-shadow: 0 10px 30px rgba(90, 70, 70, 0.08);
+
+  color: var(--brown);
+
+  font-weight: 600;
+}
+
+.speech-bubble::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+
+  bottom: -8px;
+
+  width: 15px;
+  height: 15px;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  transform: translateX(-50%) rotate(45deg);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.8);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.speech-bubble.big {
+  padding: 16px 25px;
+
+  font-size: 17px;
+}
+
+.dots {
+  margin: 5px 0;
+
+  color: var(--pink);
+
+  letter-spacing: 5px;
+}
+
+/* =====================================================
+   GOOD MORNING REVEAL
+===================================================== */
+
+.reveal-screen {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.15),
+    transparent 45%
+  );
+}
+
+.good-morning {
+  position: relative;
+
+  z-index: 3;
+
+  animation: morningReveal 1.2s ease-out;
+}
+
+.good-morning span {
+  color: var(--pink-dark);
+}
+
+@keyframes morningReveal {
+  from {
+    opacity: 0;
+
+    transform: scale(0.8) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1) translateY(0);
+  }
+}
+
+.tiny-message {
+  color: var(--pink-dark);
+
+  font-size: 13px;
+
+  margin-bottom: 5px;
+}
+
+.sub-message {
+  max-width: 500px;
+
+  margin: 15px auto;
+}
+
+/* =====================================================
+   SCREEN LABEL
+===================================================== */
+
+.screen-label {
+  font-size: 11px;
+
+  letter-spacing: 3px;
+
+  color: rgba(81, 68, 74, 0.45);
+
+  margin-bottom: 20px;
+
+  font-weight: 600;
+}
+
+/* =====================================================
+   MOODS
+===================================================== */
+
+.mood-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px;
+
+  margin: 30px auto;
+
+  max-width: 650px;
+}
+
+.mood-card {
+  padding: 20px 10px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 18px;
+
+  background: var(--card);
+
+  color: var(--brown);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.mood-card:hover,
+.mood-card.selected {
+  transform: translateY(-6px);
+
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.mood-card span {
+  display: block;
+
+  font-size: 35px;
+
+  margin-bottom: 8px;
+}
+
+.mood-card strong {
+  font-size: 13px;
+}
+
+.mood-response {
+  min-height: 30px;
+
+  color: var(--pink-dark);
+
+  font-family: "Fredoka", sans-serif;
+
+  font-size: 18px;
+}
+
+.hidden-next {
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 0.4s ease;
+}
+
+.hidden-next.show {
+  opacity: 1;
+
+  pointer-events: auto;
+}
+
+/* =====================================================
+   NOTE CARD
+===================================================== */
+
+.note-card {
+  width: min(500px, 100%);
+
+  margin: 30px auto;
+
+  padding: 28px 25px;
+
+  border-radius: 25px;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow: 0 15px 50px rgba(100, 70, 70, 0.08);
+}
+
+.note-icon {
+  font-size: 32px;
+
+  margin-bottom: 15px;
+}
+
+.note-card p {
+  margin: 7px auto;
+
+  font-family: "Fredoka", sans-serif;
+
+  font-size: 17px;
+}
+
+.note-divider {
+  width: 50px;
+
+  height: 1px;
+
+  background: rgba(81, 68, 74, 0.2);
+
+  margin: 20px auto;
+}
+
+.note-card strong {
+  color: var(--pink-dark);
+
+  font-size: 14px;
+}
+
+/* =====================================================
+   FLOWER
+===================================================== */
+
+.flower-held {
+  position: absolute;
+
+  right: 0;
+
+  bottom: 40px;
+
+  font-size: 45px;
+
+  z-index: 10;
+
+  transform: rotate(-10deg);
+}
+
+.flower-message {
+  margin: 20px auto;
+
+  font-size: 55px;
+
+  animation: flowerFloat 3s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.final-screen {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.15),
+    transparent 50%
+  );
+}
+
+.final-content {
+  padding-bottom: 30px;
+}
+
+.final-bunny {
+  margin-bottom: 10px;
+}
+
+.final-stars {
+  color: #e5a6b5;
+
+  font-size: 17px;
+
+  margin: 15px;
+}
+
+.final-title {
+  color: var(--pink-dark);
+
+  font-size: clamp(30px, 5vw, 48px);
+}
+
+.final-message {
+  width: min(550px, 100%);
+
+  margin: 25px auto;
+}
+
+.final-message p {
+  font-size: 16px;
+
+  margin: 8px;
+}
+
+.final-message strong {
+  display: block;
+
+  margin-top: 18px;
+
+  color: var(--brown);
+
+  font-family: "Fredoka", sans-serif;
+
+  font-size: 18px;
+}
+
+.final-line {
+  width: 55px;
+
+  height: 1px;
+
+  background: rgba(81, 68, 74, 0.2);
+
+  margin: 25px auto;
+}
+
+.signature {
+  font-family: "Fredoka", sans-serif;
+
+  color: var(--brown);
+
+  font-size: 18px;
+}
+
+.signature span {
+  color: var(--pink-dark);
+}
+
+.restart-btn {
+  margin-top: 25px;
+
+  border: none;
+
+  background: transparent;
+
+  color: rgba(81, 68, 74, 0.55);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  text-decoration: underline;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 800px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    max-width: 450px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+  .top-bar {
+    padding: 15px 16px;
+  }
+
+  .logo {
+    font-size: 13px;
+  }
+
+  .sound-btn {
+    width: 38px;
+
+    height: 38px;
+  }
+
+  .screen {
+    padding: 75px 14px 25px;
+  }
+
+  .content {
+    max-height: calc(100vh - 100px);
+  }
+
+  h1 {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  h2 {
+    font-size: clamp(31px, 9.5vw, 43px);
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  .bunny-area {
+    width: 210px;
+
+    height: 200px;
+  }
+
+  .bunny {
+    transform: scale(0.88);
+
+    transform-origin: bottom center;
+  }
+
+  .speech-bubble.big {
+    font-size: 15px;
+  }
+
+  .good-morning {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 9px;
+
+    margin-top: 22px;
+  }
+
+  .mood-card {
+    padding: 15px 8px;
+
+    border-radius: 15px;
+  }
+
+  .mood-card span {
+    font-size: 29px;
+  }
+
+  .note-card {
+    padding: 22px 17px;
+
+    border-radius: 20px;
+  }
+
+  .note-card p {
+    font-size: 15px;
+  }
+
+  .flower-held {
+    right: 5px;
+
+    bottom: 35px;
+
+    font-size: 35px;
+  }
+
+  .final-title {
+    font-size: 31px;
+  }
+
+  .final-message p {
+    font-size: 14px;
+  }
+}
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+  .screen {
+    padding: 70px 10px 20px;
+  }
+
+  h1 {
+    font-size: 39px;
+  }
+
+  h2 {
+    font-size: 29px;
+  }
+
+  .bunny-area {
+    transform: scale(0.9);
+  }
+
+  .mood-card {
+    padding: 12px 7px;
+  }
+
+  .mood-card span {
+    font-size: 25px;
+  }
+}
+
+/* =====================================================
+   LANDSCAPE MOBILE
+===================================================== */
+
+@media (max-height: 550px) and (max-width: 900px) {
+  .screen {
+    padding: 65px 20px 15px;
+  }
+
+  .content {
+    max-height: calc(100vh - 80px);
+  }
+
+  .bunny-area {
+    transform: scale(0.7);
+
+    height: 145px;
+
+    margin-bottom: 0;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  .main-btn {
+    margin-top: 15px;
+
+    padding: 11px 22px;
+  }
+}

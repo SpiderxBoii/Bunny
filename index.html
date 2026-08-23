@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <meta name="theme-color" content="#ffd9df" />
+
+    <title>Good Morning, Cutie 🐰</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="world">
+      <div class="sun"></div>
+
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+
+      <div class="birds">
+        <span>⌁</span>
+        <span>⌁</span>
+        <span>⌁</span>
+      </div>
+
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <div class="grass"></div>
+
+      <div class="flowers">
+        <span>🌷</span>
+        <span>🌼</span>
+        <span>🌷</span>
+        <span>🌻</span>
+        <span>🌼</span>
+        <span>🌷</span>
+      </div>
+    </div>
+
+    <!-- =========================================
+         TOP
+    ========================================== -->
+
+    <header class="top-bar">
+      <div class="logo">good morning <span>♡</span></div>
+
+      <button class="sound-btn" id="soundBtn" aria-label="Toggle sound">
+        ♫
+      </button>
+    </header>
+
+    <!-- =========================================
+         FLOATING HEARTS
+    ========================================== -->
+
+    <div class="heart-layer" id="heartLayer"></div>
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main>
+      <!-- =====================================
+             SCREEN 1
+        ====================================== -->
+
+      <section class="screen active" id="screen1">
+        <div class="content intro">
+          <div class="little-text">shhh... 🤫</div>
+
+          <h1>
+            Someone came
+            <br />
+            to see you.
+          </h1>
+
+          <p>But they're still sleeping...</p>
+
+          <div class="bunny-area">
+            <div class="bunny sleeping" id="bunny">
+              <div class="ear ear-left"></div>
+              <div class="ear ear-right"></div>
+
+              <div class="head">
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth"></div>
+
+                <div class="cheek cheek-left"></div>
+                <div class="cheek cheek-right"></div>
+              </div>
+
+              <div class="body"></div>
+
+              <div class="paw paw-left"></div>
+              <div class="paw paw-right"></div>
+            </div>
+
+            <div class="zzz">
+              <span>Z</span>
+              <span>z</span>
+              <span>z</span>
+            </div>
+          </div>
+
+          <button class="main-btn" id="wakeBtn">Wake him up 🐰</button>
+        </div>
+      </section>
+
+      <!-- =====================================
+             SCREEN 2
+        ====================================== -->
+
+      <section class="screen" id="screen2">
+        <div class="content">
+          <div class="bunny-area awake-area">
+            <div class="bunny awake">
+              <div class="ear ear-left"></div>
+              <div class="ear ear-right"></div>
+
+              <div class="head">
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth"></div>
+
+                <div class="cheek cheek-left"></div>
+                <div class="cheek cheek-right"></div>
+              </div>
+
+              <div class="body"></div>
+
+              <div class="paw paw-left"></div>
+              <div class="paw paw-right"></div>
+            </div>
+          </div>
+
+          <div class="speech-bubble">
+            <span>...</span>
+          </div>
+
+          <h2>
+            Oh!
+            <br />
+            You're awake.
+          </h2>
+
+          <p class="cute-text">I thought you would still be sleeping.</p>
+
+          <button class="main-btn next-btn">What do you want? 👀</button>
+        </div>
+      </section>
+
+      <!-- =====================================
+             SCREEN 3
+        ====================================== -->
+
+      <section class="screen" id="screen3">
+        <div class="content">
+          <div class="bunny-area">
+            <div class="bunny sitting">
+              <div class="ear ear-left"></div>
+              <div class="ear ear-right"></div>
+
+              <div class="head">
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth"></div>
+
+                <div class="cheek cheek-left"></div>
+                <div class="cheek cheek-right"></div>
+              </div>
+
+              <div class="body"></div>
+
+              <div class="paw paw-left"></div>
+              <div class="paw paw-right"></div>
+            </div>
+          </div>
+
+          <div class="speech-bubble big">
+            <p>
+              I have something
+              <br />
+              important to say...
+            </p>
+          </div>
+
+          <div class="dots">• • •</div>
+
+          <button class="main-btn next-btn">I'm listening 👀</button>
+        </div>
+      </section>
+
+      <!-- =====================================
+             SCREEN 4
+        ====================================== -->
+
+      <section class="screen reveal-screen" id="screen4">
+        <div class="content">
+          <div class="bunny-area">
+            <div class="bunny happy">
+              <div class="ear ear-left"></div>
+              <div class="ear ear-right"></div>
+
+              <div class="head">
+                <div class="eye eye-left happy-eye"></div>
+                <div class="eye eye-right happy-eye"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth smile"></div>
+
+                <div class="cheek cheek-left"></div>
+                <div class="cheek cheek-right"></div>
+              </div>
+
+              <div class="body"></div>
+
+              <div class="paw paw-left"></div>
+              <div class="paw paw-right"></div>
+            </div>
+          </div>
+
+          <div class="sunburst"></div>
+
+          <p class="tiny-message">okay...</p>
+
+          <h1 class="good-morning">
+            Good morning,
+            <span>cutie.</span> 🐰
+          </h1>
+
+          <p class="sub-message">
+            I was asked to make sure you started your day with a smile.
+          </p>
+
+          <button class="main-btn next-btn">Mission accepted? 🌸</button>
+        </div>
+      </section>
+
+      <!-- =====================================
+             SCREEN 5
+        ====================================== -->
+
+      <section class="screen" id="screen5">
+        <div class="content">
+          <div class="screen-label">MORNING CHECK-IN</div>
+
+          <h2>
+            So...
+            <br />
+            how are you feeling?
+          </h2>
+
+          <p>The bunny needs to know.</p>
+
+          <div class="mood-grid">
+            <button
+              class="mood-card"
+              data-message="Aww. Then keep that smile. 🌸"
+            >
+              <span>😊</span>
+              <strong>Happy</strong>
+            </button>
+
+            <button
+              class="mood-card"
+              data-message="Okay sleepyhead... coffee first. ☕"
+            >
+              <span>😴</span>
+              <strong>Sleepy</strong>
+            </button>
+
+            <button
+              class="mood-card"
+              data-message="Hmm... bunny recommends a little happiness. 🐰"
+            >
+              <span>😐</span>
+              <strong>Just okay</strong>
+            </button>
+
+            <button
+              class="mood-card"
+              data-message="Then today's mission is to make you smile. ✨"
+            >
+              <span>🥺</span>
+              <strong>Not great</strong>
+            </button>
+          </div>
+
+          <div class="mood-response" id="moodResponse"></div>
+
+          <button class="main-btn next-btn hidden-next" id="moodNext">
+            Continue 🐰
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================
+             SCREEN 6
+        ====================================== -->
+
+      <section class="screen" id="screen6">
+        <div class="content">
+          <div class="bunny-area">
+            <div class="bunny cute">
+              <div class="ear ear-left"></div>
+              <div class="ear ear-right"></div>
+
+              <div class="head">
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth"></div>
+
+                <div class="cheek cheek-left"></div>
+                <div class="cheek cheek-right"></div>
+              </div>
+
+              <div class="body"></div>
+
+              <div class="paw paw-left"></div>
+              <div class="paw paw-right"></div>
+            </div>
+          </div>
+
+          <h2>
+            One little
+            <span>reminder.</span>
+          </h2>
+
+          <div class="note-card">
+            <div class="note-icon">🌷</div>
+
+            <p>You don't have to have everything figured out today.</p>
+
+            <p>Just take it one little step at a time.</p>
+
+            <div class="note-divider"></div>
+
+            <strong> And don't forget to smile. </strong>
+          </div>
+
+          <button class="main-btn next-btn">Anything else? 👀</button>
+        </div>
+      </section>
+
+      <!-- =====================================
+             SCREEN 7
+        ====================================== -->
+
+      <section class="screen" id="screen7">
+        <div class="content">
+          <div class="bunny-area">
+            <div class="bunny holding">
+              <div class="ear ear-left"></div>
+              <div class="ear ear-right"></div>
+
+              <div class="head">
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth"></div>
+
+                <div class="cheek cheek-left"></div>
+                <div class="cheek cheek-right"></div>
+              </div>
+
+              <div class="body"></div>
+
+              <div class="paw paw-left"></div>
+              <div class="paw paw-right"></div>
+
+              <div class="flower-held">🌷</div>
+            </div>
+          </div>
+
+          <div class="speech-bubble big">
+            <p>Oh yes...</p>
+          </div>
+
+          <h2>This is for you.</h2>
+
+          <p class="cute-text">
+            No special reason.
+            <br />
+            I just thought you'd like it.
+          </p>
+
+          <div class="flower-message">🌷</div>
+
+          <button class="main-btn next-btn">Aww... 🥹</button>
+        </div>
+      </section>
+
+      <!-- =====================================
+             SCREEN 8
+        ====================================== -->
+
+      <section class="screen final-screen" id="screen8">
+        <div class="content final-content">
+          <div class="final-bunny">
+            <div class="bunny super-happy">
+              <div class="ear ear-left"></div>
+              <div class="ear ear-right"></div>
+
+              <div class="head">
+                <div class="eye eye-left happy-eye"></div>
+                <div class="eye eye-right happy-eye"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth smile"></div>
+
+                <div class="cheek cheek-left"></div>
+                <div class="cheek cheek-right"></div>
+              </div>
+
+              <div class="body"></div>
+
+              <div class="paw paw-left"></div>
+              <div class="paw paw-right"></div>
+            </div>
+          </div>
+
+          <div class="final-stars">✦　✧　✦</div>
+
+          <h1>Okay...</h1>
+
+          <h2 class="final-title">Mission complete.</h2>
+
+          <div class="final-message">
+            <p>You are officially required to have a good day today.</p>
+
+            <p>No excuses.</p>
+
+            <strong> — Bunny's orders. 🐰 </strong>
+          </div>
+
+          <div class="final-line"></div>
+
+          <p class="signature">
+            Good morning,
+            <span>cutie.</span> ♡
+          </p>
+
+          <button class="restart-btn" id="restartBtn">Read it again 🐰</button>
+        </div>
+      </section>
+    </main>
+
+    <audio id="bgMusic" loop>
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
